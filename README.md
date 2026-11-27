@@ -93,14 +93,14 @@ Assistant: I don't know — this isn't covered in NovaMart's policies
 
 ```mermaid
 flowchart LR
-    Docs[data/docs\nMD / PDF / TXT / CSV] --> Loaders[Document loaders]
-    Loaders --> Chunk[Chunking\n800 chars, 120 overlap]
-    Chunk --> Embed[Embeddings\nall-MiniLM-L6-v2]
-    Embed --> Store[FAISS vector store]
-    Q[Customer question] --> Retrieve[Retriever\ntop-k = 4]
+    Docs["data/docs<br/>MD / PDF / TXT / CSV"] --> Loaders["Document loaders"]
+    Loaders --> Chunk["Chunking<br/>800 chars, 120 overlap"]
+    Chunk --> Embed["Embeddings<br/>all-MiniLM-L6-v2"]
+    Embed --> Store["FAISS vector store"]
+    Q["Customer question"] --> Retrieve["Retriever<br/>top-k = 4"]
     Store --> Retrieve
-    Retrieve --> Gen[Generator\nOpenAI / Ollama /\nextractive fallback]
-    Gen --> Answer[Answer + citations\nor "I don't know"]
+    Retrieve --> Gen["Generator<br/>OpenAI / Ollama / extractive fallback"]
+    Gen --> Answer["Answer + citations<br/>or I don't know"]
 ```
 
 1. **Ingest** — load documents, split them into overlapping chunks, embed them and store them in FAISS.
